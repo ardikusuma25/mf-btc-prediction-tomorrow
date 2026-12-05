@@ -17,12 +17,17 @@ ENTRY = (
 LIMIT = 280
 
 
-def main():
+def build_text():
     text = ENTRY
     if len(text) > LIMIT:
         text = text[:LIMIT].rstrip()
         if " " in text:
             text = text[:text.rfind(" ")].rstrip()
+    return text
+
+
+def main():
+    text = build_text()
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
     os.makedirs(out_dir, exist_ok=True)
     with open(os.path.join(out_dir, "entry.txt"), "w", encoding="utf-8") as fh:
